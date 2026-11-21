@@ -19,6 +19,8 @@ After pulling updates, click the reload icon on the extension card and reload yo
 
 Requires [Node.js](https://nodejs.org) 18 or newer. Run `npm install`, then `npm run build` to rebuild `dist/` from `src/`. `dist/` is committed, so rebuild and commit it together with source changes.
 
+Run `npm run package` to build and zip `dist/` into `release/` for upload to the Chrome Web Store. The listing text and privacy policy live in [`store/`](store).
+
 ## Use
 
 1. Sign in at [familysearch.org](https://www.familysearch.org) and open a person in Family Tree.

@@ -30,5 +30,6 @@ async function copyStaticFiles() {
     cp('assets/icons', `${OUT_DIR}/assets/icons`, { recursive: true }),
     cp(`${FONT_PACKAGE_DIR}/400Regular/NotoSans_400Regular.ttf`, `${OUT_DIR}/assets/fonts/NotoSans-Regular.ttf`),
     cp(`${FONT_PACKAGE_DIR}/700Bold/NotoSans_700Bold.ttf`, `${OUT_DIR}/assets/fonts/NotoSans-Bold.ttf`),
+    cp(`${FONT_PACKAGE_DIR}/LICENSE_FONT`, `${OUT_DIR}/assets/fonts/LICENSE-OFL.txt`),
   ]);
 }
