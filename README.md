@@ -42,7 +42,7 @@ The six color schemes:
 
 - Portrait pedigree PDF with the start person at the bottom and ancestors above.
 - Six color schemes, with or without birth places.
-- PDF text in English, Ukrainian, German or Spanish. Names and places stay as stored on FamilySearch.
+- PDF text in English, Ukrainian, German, Spanish, Portuguese, French, Italian or Polish. Names and places stay as stored on FamilySearch.
 - Every person in the PDF links to their FamilySearch page.
 - JSON export of the collected data.
 
