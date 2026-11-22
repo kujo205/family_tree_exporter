@@ -2,54 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Family Tree Exporter</title>
+    <title data-i18n="extName">Family Tree Exporter</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header class="header">
-      <h1>Family Tree Exporter</h1>
+      <h1 data-i18n="extName">Family Tree Exporter</h1>
     </header>
 
     <section class="card">
-      <label class="field-label" for="start-person">Start from</label>
+      <label class="field-label" for="start-person" data-i18n="startFrom">Start from</label>
       <select id="start-person" class="control"></select>
 
-      <span class="field-label">Generations</span>
+      <span class="field-label" data-i18n="generations">Generations</span>
       <div class="segmented stacked">
-        <label><input type="radio" name="generation-mode" value="all" checked /><span>All available</span></label>
+        <label><input type="radio" name="generation-mode" value="all" checked /><span data-i18n="allAvailable">All available</span></label>
         <label>
           <input type="radio" name="generation-mode" value="limit" id="generation-limit" />
-          <span>Up to
-            <input id="generations" class="control limit-input" type="number" min="1" max="30" value="10" aria-label="Number of generations" />
-            generations</span>
+          <span>
+            <span data-i18n="upTo">Up to</span>
+            <input id="generations" class="control limit-input" type="number" min="1" max="30" value="10" data-i18n-aria-label="generationsCountLabel" />
+            <span data-i18n="generationsSuffix">generations</span></span>
         </label>
       </div>
     </section>
 
     <section class="card">
-      <span class="field-label">Format</span>
+      <span class="field-label" data-i18n="format">Format</span>
       <div class="segmented" id="format-group">
-        <label><input type="radio" name="format" value="portrait-pdf" checked /><span>PDF tree</span></label>
-        <label><input type="radio" name="format" value="json" /><span>JSON data</span></label>
+        <label><input type="radio" name="format" value="portrait-pdf" checked /><span data-i18n="pdfTree">PDF tree</span></label>
+        <label><input type="radio" name="format" value="json" /><span data-i18n="jsonData">JSON data</span></label>
+        <label><input type="radio" name="format" value="gedcom" /><span data-i18n="gedcomData">GEDCOM</span></label>
       </div>
 
       <div id="pdf-options">
-        <span class="field-label">Color</span>
+        <span class="field-label" data-i18n="color">Color</span>
         <div class="swatches" id="color-schemes"></div>
 
-        <span class="field-label">Detail</span>
+        <span class="field-label" data-i18n="detail">Detail</span>
         <div class="segmented">
-          <label><input type="radio" name="detail" value="detailed" checked /><span>With birth place</span></label>
-          <label><input type="radio" name="detail" value="compact" /><span>Compact</span></label>
+          <label><input type="radio" name="detail" value="detailed" checked /><span data-i18n="withBirthPlace">With birth place</span></label>
+          <label><input type="radio" name="detail" value="compact" /><span data-i18n="compact">Compact</span></label>
         </div>
 
-        <label class="field-label" for="language">Language in PDF</label>
+        <label class="field-label" for="language" data-i18n="languageInPdf">Language in PDF</label>
         <select id="language" class="control"></select>
       </div>
     </section>
 
-    <button id="export" class="primary" disabled>Export</button>
-    <button id="cancel" class="secondary" hidden>Cancel</button>
+    <button id="export" class="primary" disabled data-i18n="export">Export</button>
+    <button id="cancel" class="secondary" hidden data-i18n="cancel">Cancel</button>
     <div id="progress" class="progress" hidden><div class="progress-bar"></div></div>
     <div id="status" class="status"></div>
 

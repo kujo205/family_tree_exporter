@@ -19,7 +19,7 @@ Sign in at familysearch.org, click the extension icon, choose how many generatio
 - PDF text in English, Ukrainian, German, Spanish, Portuguese, French, Italian and Polish
 - Names in any alphabet, including Cyrillic
 - Every person links back to their FamilySearch page
-- JSON export of the collected data
+- JSON export of the collected data, or GEDCOM for genealogy software
 - Private: everything runs in your browser, with no servers of ours and no tracking
 
 Requests are sent from your signed-in browser session, throttled and retried gently. Living people are masked by FamilySearch and appear without details.
@@ -27,11 +27,11 @@ Requests are sent from your signed-in browser session, throttled and retried gen
 Not affiliated with or endorsed by FamilySearch. FamilySearch is a trademark of Intellectual Reserve, Inc.
 
 ## Single purpose
-Export a FamilySearch ancestry tree to a PDF or JSON file.
+Export a FamilySearch ancestry tree to a PDF, JSON or GEDCOM file.
 
 ## Permission justifications
-- activeTab: read the URL of the current tab to find the FamilySearch person page the user has open, when they click the extension icon.
-- Host permission https://www.familysearch.org/*: call the FamilySearch API with the user's own session to read the ancestry they asked to export, and run the content script on FamilySearch pages.
+- activeTab: when the user opens the popup, read the URL of the current tab to check it is a FamilySearch page and to find the person page that is open. Access is limited to the tab the user is looking at.
+- Host permission https://www.familysearch.org/*: call the FamilySearch API with the user's own signed-in session to read the ancestry they asked to export, read the URL of the open FamilySearch tab to find the person page, and run the content script on FamilySearch pages. The extension does not touch any other site.
 - Remote code: none. All code, including pdf-lib and fonts, is bundled in the package.
 
 ## Data usage disclosures
@@ -60,3 +60,6 @@ The extension only works for signed-in FamilySearch users. Create a free account
 | Marquee promo tile (optional) | promo-marquee-1400x560.png | 1400x560 |
 
 All example images use a fictional family.
+
+## Translations
+The popup follows the browser language (src/_locales). Translated store listings are in LISTING_TRANSLATIONS.md.

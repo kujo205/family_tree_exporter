@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Family Tree Exporter"
+  },
+  "extDescription": {
+    "message": "Exporta tus antepasados de FamilySearch como árbol genealógico en PDF, en tu idioma. Funciona en tu navegador, sin enviar datos."
+  },
+  "startFrom": {
+    "message": "Empezar desde"
+  },
+  "generations": {
+    "message": "Generaciones"
+  },
+  "allAvailable": {
+    "message": "Todas las disponibles"
+  },
+  "upTo": {
+    "message": "Hasta"
+  },
+  "generationsSuffix": {
+    "message": "generaciones"
+  },
+  "generationsCountLabel": {
+    "message": "Número de generaciones"
+  },
+  "format": {
+    "message": "Formato"
+  },
+  "pdfTree": {
+    "message": "Árbol en PDF"
+  },
+  "jsonData": {
+    "message": "Datos JSON"
+  },
+  "gedcomData": {
+    "message": "GEDCOM"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "detail": {
+    "message": "Detalle"
+  },
+  "withBirthPlace": {
+    "message": "Con lugar de nacimiento"
+  },
+  "compact": {
+    "message": "Compacto"
+  },
+  "languageInPdf": {
+    "message": "Idioma del PDF"
+  },
+  "export": {
+    "message": "Exportar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "colorScheme_classic": {
+    "message": "Clásico"
+  },
+  "colorScheme_parchment": {
+    "message": "Pergamino"
+  },
+  "colorScheme_ocean": {
+    "message": "Océano"
+  },
+  "colorScheme_forest": {
+    "message": "Bosque"
+  },
+  "colorScheme_sunset": {
+    "message": "Atardecer"
+  },
+  "colorScheme_midnight": {
+    "message": "Medianoche"
+  },
+  "statusLoading": {
+    "message": "Cargando..."
+  },
+  "statusOpenFamilySearch": {
+    "message": "Abre primero una página de FamilySearch."
+  },
+  "statusReloadTab": {
+    "message": "Recarga la pestaña de FamilySearch e inténtalo de nuevo."
+  },
+  "statusNoPerson": {
+    "message": "No se encontró ninguna persona. Abre la página de una persona."
+  },
+  "statusCollecting": {
+    "message": "Recopilando tu árbol genealógico..."
+  },
+  "statusCancelled": {
+    "message": "Cancelado."
+  },
+  "statusProgress": {
+    "message": "Personas: $PEOPLE$, generación: $GENERATION$...",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      },
+      "generation": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusBuilding": {
+    "message": "Creando el archivo (personas: $PEOPLE$)...",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusDone": {
+    "message": "Listo. Personas exportadas: $PEOPLE$.",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusFailed": {
+    "message": "Error: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "startThisPageMe": {
+    "message": "Esta página (yo)"
+  },
+  "startThisPage": {
+    "message": "Esta página"
+  },
+  "startMe": {
+    "message": "Yo"
+  },
+  "errorNotSignedIn": {
+    "message": "No has iniciado sesión en FamilySearch"
+  }
+}

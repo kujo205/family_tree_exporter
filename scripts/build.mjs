@@ -9,7 +9,7 @@ await main();
 
 async function main() {
   await rm(OUT_DIR, { recursive: true, force: true });
-  await Promise.all([bundlePopup(), bundleContentScript(), copyStaticFiles()]);
+  await Promise.all([bundlePopup(), bundleContentScript(), copyStaticFiles(), copyLocales()]);
   console.log(`Built ${OUT_DIR}/ - load this folder as an unpacked extension.`);
 }
 
@@ -19,6 +19,11 @@ function bundlePopup() {
 
 function bundleContentScript() {
   return build({ ...SHARED_OPTIONS, entryPoints: ['src/content/content-main.js'], outfile: `${OUT_DIR}/content.js`, format: 'iife' });
+}
+
+async function copyLocales() {
+  await cp('src/_locales', `${OUT_DIR}/_locales`, { recursive: true });
+  await cp('src/_locales/pt_BR', `${OUT_DIR}/_locales/pt_PT`, { recursive: true });
 }
 
 async function copyStaticFiles() {

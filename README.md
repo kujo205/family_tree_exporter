@@ -46,7 +46,8 @@ The six color schemes:
 - Six color schemes, with or without birth places.
 - PDF text in English, Ukrainian, German, Spanish, Portuguese, French, Italian or Polish. Names and places stay as stored on FamilySearch.
 - Every person in the PDF links to their FamilySearch page.
-- JSON export of the collected data.
+- JSON export of the collected data, or a GEDCOM file for genealogy software.
+- Popup in English, Ukrainian, German, Spanish, Portuguese, French, Italian and Polish, following the browser's language. The PDF language defaults to the same language and can be changed.
 
 ## Notes
 

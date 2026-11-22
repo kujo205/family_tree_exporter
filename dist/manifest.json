@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Family Tree Exporter",
+  "name": "__MSG_extName__",
   "version": "1.0.0",
-  "description": "Export your FamilySearch ancestors as a PDF pedigree chart, in your language. Runs in your browser; nothing is sent anywhere else.",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "activeTab"
   ],
@@ -16,7 +17,7 @@
     "128": "assets/icons/icon-128.png"
   },
   "action": {
-    "default_title": "Family Tree Exporter",
+    "default_title": "__MSG_extName__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "assets/icons/icon-16.png",

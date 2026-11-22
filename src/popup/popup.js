@@ -1,6 +1,7 @@
 import { CRAWL_EVENT, CRAWL_PORT_NAME, GET_START_OPTIONS } from '../messaging/messages.js';
 import { listColorSchemes, pickPreviewColors } from '../pdf/color-schemes.js';
-import { listLanguages } from '../pdf/languages.js';
+import { getLanguage, listLanguages } from '../pdf/languages.js';
+import { translate, translateDocument } from '../i18n/translate.js';
 import { exportTree } from './export-output.js';
 
 const DEFAULT_COLOR_SCHEME_ID = 'classic';
@@ -22,6 +23,9 @@ let crawlPort = undefined;
 
 colorSchemeGrid.replaceChildren(...listColorSchemes().map(toSwatchElement));
 languageSelect.replaceChildren(...listLanguages().map(toLanguageOption));
+languageSelect.value = pickLanguageIdForUi();
+document.documentElement.lang = chrome.i18n.getUILanguage();
+translateDocument(document);
 generationsInput.addEventListener('focus', selectGenerationLimit);
 formatGroup.addEventListener('change', showOptionsForFormat);
 exportButton.addEventListener('click', startExport);
@@ -30,10 +34,10 @@ showOptionsForFormat();
 init();
 
 async function init() {
-  setStatus({ text: 'Loading...' });
+  setStatus({ text: translate('statusLoading') });
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.url?.startsWith('https://www.familysearch.org/')) {
-    setStatus({ text: 'Open a FamilySearch page first.' });
+    setStatus({ text: translate('statusOpenFamilySearch') });
     return;
   }
   activeTabId = tab.id;
@@ -41,7 +45,7 @@ async function init() {
     const response = await chrome.tabs.sendMessage(activeTabId, { type: GET_START_OPTIONS });
     showStartOptions(response);
   } catch {
-    setStatus({ text: 'Reload the FamilySearch tab and try again.', tone: 'error' });
+    setStatus({ text: translate('statusReloadTab'), tone: 'error' });
   }
 }
 
@@ -49,11 +53,12 @@ function toSwatchElement(scheme) {
   const colors = pickPreviewColors(scheme);
   const label = document.createElement('label');
   label.className = 'swatch';
-  label.title = scheme.name;
+  const schemeName = translate(`colorScheme_${scheme.id}`);
+  label.title = schemeName;
   label.innerHTML = `
     <input type="radio" name="color-scheme" value="${scheme.id}" ${scheme.id === DEFAULT_COLOR_SCHEME_ID ? 'checked' : ''} />
     <span class="swatch-preview"></span>
-    <span class="swatch-name">${scheme.name}</span>`;
+    <span class="swatch-name">${schemeName}</span>`;
   const preview = label.querySelector('.swatch-preview');
   preview.style.setProperty('--swatch-bg', colors.background);
   preview.style.setProperty('--swatch-banner', colors.banner);
@@ -69,13 +74,18 @@ function toLanguageOption({ id, name }) {
   return element;
 }
 
+function pickLanguageIdForUi() {
+  const uiLanguageCode = chrome.i18n.getUILanguage().split('-')[0].toLowerCase();
+  return getLanguage(uiLanguageCode).id;
+}
+
 function showOptionsForFormat() {
   pdfOptions.hidden = readChoice('format') !== 'portrait-pdf';
 }
 
 function showStartOptions({ options, error }) {
   if (options.length === 0) {
-    setStatus({ text: error ?? 'No person found. Open a person page.', tone: 'error' });
+    setStatus({ text: error ?? translate('statusNoPerson'), tone: 'error' });
     return;
   }
   startPersonSelect.replaceChildren(...options.map(toPersonOption));
@@ -99,14 +109,14 @@ function startExport() {
     maxGenerations: readMaxGenerations(),
   });
   showCrawlRunning();
-  setStatus({ text: 'Collecting your family tree...' });
+  setStatus({ text: translate('statusCollecting') });
 }
 
 function cancelExport() {
   crawlPort?.postMessage({ type: CRAWL_EVENT.CANCEL });
   crawlPort?.disconnect();
   showCrawlStopped();
-  setStatus({ text: 'Cancelled.' });
+  setStatus({ text: translate('statusCancelled') });
 }
 
 function selectGenerationLimit() {
@@ -139,24 +149,24 @@ function readExportSettings() {
 function handleCrawlEvent(event) {
   if (event.type === CRAWL_EVENT.PROGRESS) {
     const { peopleFound, generation } = event.progress;
-    setStatus({ text: `${peopleFound} people found, generation ${generation}...` });
+    setStatus({ text: translate('statusProgress', [String(peopleFound), String(generation)]) });
   }
   if (event.type === CRAWL_EVENT.DONE) {
     finishExport(event.tree);
   }
   if (event.type === CRAWL_EVENT.FAILED) {
     showCrawlStopped();
-    setStatus({ text: `Failed: ${event.message}`, tone: 'error' });
+    setStatus({ text: translate('statusFailed', [event.message]), tone: 'error' });
   }
 }
 
 async function finishExport(tree) {
-  setStatus({ text: `Building file for ${tree.people.length} people...` });
+  setStatus({ text: translate('statusBuilding', [String(tree.people.length)]) });
   try {
     await exportTree({ tree, settings: readExportSettings() });
-    setStatus({ text: `Done: ${tree.people.length} people exported.`, tone: 'success' });
+    setStatus({ text: translate('statusDone', [String(tree.people.length)]), tone: 'success' });
   } catch (error) {
-    setStatus({ text: `Failed: ${error.message}`, tone: 'error' });
+    setStatus({ text: translate('statusFailed', [error.message]), tone: 'error' });
   }
   showCrawlStopped();
 }

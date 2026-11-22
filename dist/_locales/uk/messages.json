@@ -1,0 +1,142 @@
+{
+  "extName": {
+    "message": "Family Tree Exporter"
+  },
+  "extDescription": {
+    "message": "Експортуйте предків із FamilySearch у PDF-родовід своєю мовою. Усе працює у вашому браузері; дані нікуди не надсилаються."
+  },
+  "startFrom": {
+    "message": "Почати з"
+  },
+  "generations": {
+    "message": "Покоління"
+  },
+  "allAvailable": {
+    "message": "Усі доступні"
+  },
+  "upTo": {
+    "message": "До"
+  },
+  "generationsSuffix": {
+    "message": "поколінь"
+  },
+  "generationsCountLabel": {
+    "message": "Кількість поколінь"
+  },
+  "format": {
+    "message": "Формат"
+  },
+  "pdfTree": {
+    "message": "PDF-древо"
+  },
+  "jsonData": {
+    "message": "Дані JSON"
+  },
+  "gedcomData": {
+    "message": "GEDCOM"
+  },
+  "color": {
+    "message": "Колір"
+  },
+  "detail": {
+    "message": "Деталі"
+  },
+  "withBirthPlace": {
+    "message": "З місцем народження"
+  },
+  "compact": {
+    "message": "Компактно"
+  },
+  "languageInPdf": {
+    "message": "Мова в PDF"
+  },
+  "export": {
+    "message": "Експортувати"
+  },
+  "cancel": {
+    "message": "Скасувати"
+  },
+  "colorScheme_classic": {
+    "message": "Класична"
+  },
+  "colorScheme_parchment": {
+    "message": "Пергамент"
+  },
+  "colorScheme_ocean": {
+    "message": "Океан"
+  },
+  "colorScheme_forest": {
+    "message": "Ліс"
+  },
+  "colorScheme_sunset": {
+    "message": "Захід сонця"
+  },
+  "colorScheme_midnight": {
+    "message": "Північ"
+  },
+  "statusLoading": {
+    "message": "Завантаження..."
+  },
+  "statusOpenFamilySearch": {
+    "message": "Спочатку відкрийте сторінку FamilySearch."
+  },
+  "statusReloadTab": {
+    "message": "Перезавантажте вкладку FamilySearch і спробуйте ще раз."
+  },
+  "statusNoPerson": {
+    "message": "Особу не знайдено. Відкрийте сторінку особи."
+  },
+  "statusCollecting": {
+    "message": "Збираємо ваше родинне древо..."
+  },
+  "statusCancelled": {
+    "message": "Скасовано."
+  },
+  "statusProgress": {
+    "message": "Людей: $PEOPLE$, покоління: $GENERATION$...",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      },
+      "generation": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusBuilding": {
+    "message": "Створення файлу (людей: $PEOPLE$)...",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusDone": {
+    "message": "Готово. Експортовано людей: $PEOPLE$.",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusFailed": {
+    "message": "Помилка: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "startThisPageMe": {
+    "message": "Ця сторінка (я)"
+  },
+  "startThisPage": {
+    "message": "Ця сторінка"
+  },
+  "startMe": {
+    "message": "Я"
+  },
+  "errorNotSignedIn": {
+    "message": "Ви не ввійшли у FamilySearch"
+  }
+}

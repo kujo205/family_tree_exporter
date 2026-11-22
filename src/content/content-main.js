@@ -2,6 +2,7 @@ import { crawlAncestry } from '../crawler/crawl-ancestry.js';
 import { fetchAncestryChunk } from '../familysearch-api/ancestry.js';
 import { fetchCurrentUserPersonId } from '../familysearch-api/current-user.js';
 import { findPersonIdInUrl } from '../familysearch-api/person-id-from-url.js';
+import { translate } from '../i18n/translate.js';
 import { CRAWL_EVENT, CRAWL_PORT_NAME, GET_START_OPTIONS } from '../messaging/messages.js';
 
 chrome.runtime.onMessage.addListener(handleMessage);
@@ -63,14 +64,14 @@ async function loadStartOptions() {
 
 function toCandidates({ pagePersonId, ownPersonId }) {
   if (pagePersonId !== '' && pagePersonId === ownPersonId) {
-    return [{ personId: pagePersonId, label: 'This page (me)' }];
+    return [{ personId: pagePersonId, label: translate('startThisPageMe') }];
   }
   const candidates = [];
   if (pagePersonId !== '') {
-    candidates.push({ personId: pagePersonId, label: 'This page' });
+    candidates.push({ personId: pagePersonId, label: translate('startThisPage') });
   }
   if (ownPersonId !== '') {
-    candidates.push({ personId: ownPersonId, label: 'Me' });
+    candidates.push({ personId: ownPersonId, label: translate('startMe') });
   }
   return candidates;
 }
