@@ -35,6 +35,9 @@
   "gedcomData": {
     "message": "GEDCOM"
   },
+  "includeSiblings": {
+    "message": "Incluir irmãos"
+  },
   "color": {
     "message": "Cor"
   },
@@ -100,6 +103,20 @@
       },
       "generation": {
         "content": "$2"
+      }
+    }
+  },
+  "statusProgressSiblings": {
+    "message": "Pessoas: $PEOPLE$, consultas de irmãos: $DONE$ de $TOTAL$...",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      },
+      "done": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
       }
     }
   },

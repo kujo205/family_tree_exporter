@@ -19,14 +19,15 @@ const GEDCOM_VERSION = '5.5.1';
  * @returns {string}
  */
 export function renderGedcom({ tree, exportedAt }) {
-  const xrefByPersonId = new Map(tree.people.map((person, index) => [person.id, `@I${index + 1}@`]));
-  const families = buildFamilies(tree);
+  const people = [...tree.people, ...(tree.relatives ?? [])];
+  const xrefByPersonId = new Map(people.map((person, index) => [person.id, `@I${index + 1}@`]));
+  const families = buildFamilies({ tree, people });
   const familiesAsChild = groupFamilyXrefsBy({ families, role: 'child' });
   const familiesAsSpouse = groupFamilyXrefsBy({ families, role: 'spouse' });
 
   const lines = [
     ...renderHeader(exportedAt),
-    ...tree.people.flatMap((person) =>
+    ...people.flatMap((person) =>
       renderPerson({
         person,
         xref: xrefByPersonId.get(person.id),
@@ -115,24 +116,43 @@ function escapeValue(value) {
 
 /**
  * Groups children under the couple of their parents, so siblings share one family record.
- * @param {AncestryTree} tree
+ * Families from the ancestry and from the sibling crawl merge by couple, and ids of unknown people are dropped.
+ * @param {{ tree: AncestryTree, people: Person[] }} request
  * @returns {Family[]}
  */
-function buildFamilies(tree) {
-  const peopleById = new Map(tree.people.map((person) => [person.id, person]));
+function buildFamilies({ tree, people }) {
+  const peopleById = new Map(people.map((person) => [person.id, person]));
   const familiesByCoupleKey = new Map();
-  for (const [childId, parentIds] of Object.entries(tree.parentIdsByPersonId)) {
-    const coupleKey = [...parentIds].sort().join('+');
-    if (!familiesByCoupleKey.has(coupleKey)) {
-      familiesByCoupleKey.set(coupleKey, {
-        xref: `@F${familiesByCoupleKey.size + 1}@`,
-        ...assignSpouseRoles({ parentIds, peopleById }),
-        childIds: [],
-      });
-    }
-    familiesByCoupleKey.get(coupleKey).childIds.push(childId);
+  for (const { parentIds, childId } of listAncestryLinks(tree)) {
+    addChildToFamily({ familiesByCoupleKey, peopleById, parentIds, childIds: [childId] });
   }
-  return [...familiesByCoupleKey.values()];
+  for (const { parentIds, childIds } of tree.childFamilies ?? []) {
+    addChildToFamily({ familiesByCoupleKey, peopleById, parentIds, childIds });
+  }
+  return [...familiesByCoupleKey.values()].filter((family) => family.childIds.length > 0);
+}
+
+function listAncestryLinks(tree) {
+  return Object.entries(tree.parentIdsByPersonId).map(([childId, parentIds]) => ({ childId, parentIds }));
+}
+
+function addChildToFamily({ familiesByCoupleKey, peopleById, parentIds, childIds }) {
+  const knownParentIds = parentIds.filter((id) => peopleById.has(id));
+  if (knownParentIds.length === 0) {
+    return;
+  }
+  const coupleKey = [...knownParentIds].sort().join('+');
+  if (!familiesByCoupleKey.has(coupleKey)) {
+    familiesByCoupleKey.set(coupleKey, {
+      xref: `@F${familiesByCoupleKey.size + 1}@`,
+      ...assignSpouseRoles({ parentIds: knownParentIds, peopleById }),
+      childIds: [],
+    });
+  }
+  const family = familiesByCoupleKey.get(coupleKey);
+  for (const childId of childIds.filter((id) => peopleById.has(id) && !family.childIds.includes(id))) {
+    family.childIds.push(childId);
+  }
 }
 
 function assignSpouseRoles({ parentIds, peopleById }) {

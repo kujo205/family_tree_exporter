@@ -28,7 +28,11 @@ export async function fetchAncestryChunk({ personId, generations, signal }) {
   return (json.persons ?? []).map(toPerson).filter(hasAscendancyNumber);
 }
 
-function toPerson(raw) {
+/**
+ * @param {any} raw a GEDCOM X person
+ * @returns {Person} ascendancyNumber is NaN when the person has no ascendancy number
+ */
+export function toPerson(raw) {
   const display = raw.display ?? {};
   return {
     id: raw.id,

@@ -35,6 +35,9 @@
   "gedcomData": {
     "message": "GEDCOM"
   },
+  "includeSiblings": {
+    "message": "Geschwister einbeziehen"
+  },
   "color": {
     "message": "Farbe"
   },
@@ -100,6 +103,20 @@
       },
       "generation": {
         "content": "$2"
+      }
+    }
+  },
+  "statusProgressSiblings": {
+    "message": "Personen: $PEOPLE$, Geschwister-Abfragen: $DONE$ von $TOTAL$...",
+    "placeholders": {
+      "people": {
+        "content": "$1"
+      },
+      "done": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
       }
     }
   },

@@ -3,7 +3,7 @@ import { getSessionToken } from './session.js';
 const MIN_REQUEST_INTERVAL_MS = 250;
 const RETRY_DELAYS_MS = [1000, 2000, 4000];
 
-let lastRequestAt = 0;
+let nextSlotAt = 0;
 
 export class HttpError extends Error {
   /**
@@ -55,11 +55,12 @@ async function fetchJson({ path, accept, signal }) {
 }
 
 async function waitForRequestSlot() {
-  const elapsedMs = Date.now() - lastRequestAt;
-  if (elapsedMs < MIN_REQUEST_INTERVAL_MS) {
-    await sleep(MIN_REQUEST_INTERVAL_MS - elapsedMs);
+  const slotAt = Math.max(Date.now(), nextSlotAt);
+  nextSlotAt = slotAt + MIN_REQUEST_INTERVAL_MS;
+  const waitMs = slotAt - Date.now();
+  if (waitMs > 0) {
+    await sleep(waitMs);
   }
-  lastRequestAt = Date.now();
 }
 
 function isRetryable(error) {

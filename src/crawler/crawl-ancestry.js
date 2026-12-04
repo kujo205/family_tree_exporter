@@ -1,4 +1,5 @@
 import { fetchAncestryChunk } from '../familysearch-api/ancestry.js';
+import { addSiblings } from './crawl-siblings.js';
 
 const MAX_GENERATIONS_PER_REQUEST = 8;
 const ABSOLUTE_MAX_GENERATIONS = 30;
@@ -11,11 +12,14 @@ const ABSOLUTE_MAX_GENERATIONS = 30;
  * @property {Person[]} people
  * @property {Record<string, string[]>} parentIdsByPersonId
  * @property {number} generationCount how many generations were actually found, the start person being the first
+ * @property {Person[]} [relatives] siblings and co-parents, present only when siblings were included
+ * @property {import('../familysearch-api/children.js').ChildFamily[]} [childFamilies] present only when siblings were included
  *
  * @typedef {Object} CrawlProgress
  * @property {number} peopleFound
  * @property {number} requestCount
  * @property {number} generation
+ * @property {{ requestCount: number, requestTotal: number }} [siblings] set while siblings are being collected
  */
 
 /**
@@ -24,12 +28,13 @@ const ABSOLUTE_MAX_GENERATIONS = 30;
  * @param {{
  *   personId: string,
  *   maxGenerations?: number,
+ *   includeSiblings?: boolean,
  *   onProgress?: (progress: CrawlProgress) => void,
  *   signal?: AbortSignal
  * }} options
  * @returns {Promise<AncestryTree>}
  */
-export async function crawlAncestry({ personId, maxGenerations, onProgress = ignoreProgress, signal }) {
+export async function crawlAncestry({ personId, maxGenerations, includeSiblings = false, onProgress = ignoreProgress, signal }) {
   const generationLimit = Math.min(maxGenerations ?? ABSOLUTE_MAX_GENERATIONS, ABSOLUTE_MAX_GENERATIONS);
   const tree = { rootId: personId, people: new Map(), parentIdsByPersonId: {}, generationCount: 1 };
   const expandedIds = new Set([personId]);
@@ -51,12 +56,21 @@ export async function crawlAncestry({ personId, maxGenerations, onProgress = ign
     frontier = nextFrontier;
   }
 
-  return {
+  const ancestryTree = {
     rootId: tree.rootId,
     people: [...tree.people.values()],
     parentIdsByPersonId: tree.parentIdsByPersonId,
     generationCount: tree.generationCount,
   };
+  if (!includeSiblings) {
+    return ancestryTree;
+  }
+  return addSiblings({
+    tree: ancestryTree,
+    signal,
+    onProgress: ({ requestCount: done, requestTotal, peopleFound }) =>
+      onProgress({ peopleFound, requestCount: requestCount + done, generation: tree.generationCount, siblings: { requestCount: done, requestTotal } }),
+  });
 }
 
 function ignoreProgress() {}

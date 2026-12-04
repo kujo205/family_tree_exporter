@@ -10,6 +10,8 @@ const startPersonSelect = document.getElementById('start-person');
 const generationsInput = document.getElementById('generations');
 const generationLimitRadio = document.getElementById('generation-limit');
 const formatGroup = document.getElementById('format-group');
+const gedcomOptions = document.getElementById('gedcom-options');
+const includeSiblingsCheckbox = document.getElementById('include-siblings');
 const pdfOptions = document.getElementById('pdf-options');
 const colorSchemeGrid = document.getElementById('color-schemes');
 const languageSelect = document.getElementById('language');
@@ -81,6 +83,7 @@ function pickLanguageIdForUi() {
 
 function showOptionsForFormat() {
   pdfOptions.hidden = readChoice('format') !== 'portrait-pdf';
+  gedcomOptions.hidden = readChoice('format') !== 'gedcom';
 }
 
 function showStartOptions({ options, error }) {
@@ -107,6 +110,7 @@ function startExport() {
     type: CRAWL_EVENT.START,
     personId: startPersonSelect.value,
     maxGenerations: readMaxGenerations(),
+    includeSiblings: readIncludeSiblings(),
   });
   showCrawlRunning();
   setStatus({ text: translate('statusCollecting') });
@@ -133,6 +137,10 @@ function readMaxGenerations() {
   return Number.isInteger(value) ? Math.min(max, Math.max(min, value)) : min;
 }
 
+function readIncludeSiblings() {
+  return readChoice('format') === 'gedcom' && includeSiblingsCheckbox.checked;
+}
+
 function readChoice(name) {
   return document.querySelector(`input[name="${name}"]:checked`).value;
 }
@@ -148,8 +156,7 @@ function readExportSettings() {
 
 function handleCrawlEvent(event) {
   if (event.type === CRAWL_EVENT.PROGRESS) {
-    const { peopleFound, generation } = event.progress;
-    setStatus({ text: translate('statusProgress', [String(peopleFound), String(generation)]) });
+    setStatus({ text: describeProgress(event.progress) });
   }
   if (event.type === CRAWL_EVENT.DONE) {
     finishExport(event.tree);
@@ -160,11 +167,19 @@ function handleCrawlEvent(event) {
   }
 }
 
+function describeProgress({ peopleFound, generation, siblings }) {
+  if (siblings === undefined) {
+    return translate('statusProgress', [String(peopleFound), String(generation)]);
+  }
+  return translate('statusProgressSiblings', [String(peopleFound), String(siblings.requestCount), String(siblings.requestTotal)]);
+}
+
 async function finishExport(tree) {
-  setStatus({ text: translate('statusBuilding', [String(tree.people.length)]) });
+  const peopleCount = tree.people.length + (tree.relatives?.length ?? 0);
+  setStatus({ text: translate('statusBuilding', [String(peopleCount)]) });
   try {
     await exportTree({ tree, settings: readExportSettings() });
-    setStatus({ text: translate('statusDone', [String(tree.people.length)]), tone: 'success' });
+    setStatus({ text: translate('statusDone', [String(peopleCount)]), tone: 'success' });
   } catch (error) {
     setStatus({ text: translate('statusFailed', [error.message]), tone: 'error' });
   }

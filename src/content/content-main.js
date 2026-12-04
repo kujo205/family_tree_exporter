@@ -39,6 +39,7 @@ async function runCrawl({ port, request, signal }) {
     const tree = await crawlAncestry({
       personId: request.personId,
       maxGenerations: request.maxGenerations,
+      includeSiblings: request.includeSiblings === true,
       onProgress: (progress) => port.postMessage({ type: CRAWL_EVENT.PROGRESS, progress }),
       signal,
     });
